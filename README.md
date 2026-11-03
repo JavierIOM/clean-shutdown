@@ -17,29 +17,51 @@ shutdown slower.
 
 ## What it does
 
-1. Lists every app window (roughly the Alt+Tab list), File Explorer window, and OneDrive and
-   Steam in the tray.
-2. 5 second countdown, any key cancels.
-3. Asks each window to close, as if you'd clicked its X, so apps save their own state. File
-   Explorer windows close through the shell, OneDrive and Steam via `/shutdown` and `-shutdown`.
-4. Waits up to 20 seconds. Anything still on screen is probably asking to save something: it's
-   listed with a 10 second countdown, any key cancels so you can go and save it.
+A small dark panel opens in the bottom right corner, always on top. No console window.
+
+1. **Lists** every app window (roughly the Alt+Tab list), File Explorer window, and OneDrive and
+   Steam in the tray. 15 second countdown. Enter or **Shut down now** skips it, Esc or
+   **Cancel** stops.
+2. **Asks each window to close**, as if you'd clicked its X, so apps save their own state.
+   OneDrive and Steam get `/shutdown` and `-shutdown`. The list updates live as things go.
+3. **Anything still open after 15 seconds** is probably asking to save. Its taskbar button
+   flashes and the first one is brought forward. Click any row to bring that app's prompt to
+   the front. Deal with it and it drops off the list.
+4. **60 second countdown** to force-close whatever is left, unsaved changes and all. **Wait for
+   me** stops the countdown: the shutdown then carries on by itself as soon as the list is
+   empty. **Shut down anyway** goes now.
 5. `shutdown.exe /s /f /t 0` (or `/r` for restart). `/f` force-closes whatever is left.
 
-It never closes its own console or whatever launched it, otherwise it would kill itself before
-step 5. Run it from VS Code's terminal and VS Code gets force-closed at step 5 instead of asked
-nicely in step 3.
+It never closes itself or whatever launched it. Run it from VS Code's terminal and VS Code gets
+force-closed at step 5 instead of asked nicely in step 2.
+
+Only one copy runs at a time. Double-clicking the shortcut again brings the open panel forward.
+If Windows starts shutting down some other way while the panel is up, the panel quits at once
+rather than hold it up.
+
+Every run writes `%LOCALAPPDATA%\clean-shutdown\last-run.log`: what it found, what it closed,
+what was still open, and how it ended.
 
 ## Use
 
 Double-click **Clean Shutdown** or **Clean Restart** on the desktop. Or:
 
 ```powershell
-.\clean-shutdown.ps1              # close everything, full shutdown
-.\clean-shutdown.ps1 -Restart     # close everything, full restart
-.\clean-shutdown.ps1 -Grace 60    # give apps longer to close
-.\clean-shutdown.ps1 -DryRun      # list what would close, touch nothing
+.\clean-shutdown.ps1                        # close everything, full shutdown
+.\clean-shutdown.ps1 -Restart               # close everything, full restart
+.\clean-shutdown.ps1 -Countdown 30          # longer look at the list first
+.\clean-shutdown.ps1 -SaveWait 0            # never force-close a save prompt, wait for me
+.\clean-shutdown.ps1 -DryRun                # list what would close in the console, touch nothing
+.\clean-shutdown.ps1 -Only notepad -NoShutdown   # test run on Notepad windows, no shutdown
 ```
+
+| Parameter | Default | What it is |
+| --- | --- | --- |
+| `-Countdown` | 15 | Seconds to look at the list before anything closes |
+| `-Grace` | 15 | Seconds apps get to close themselves before the rest count as save prompts |
+| `-SaveWait` | 60 | Seconds to answer save prompts before force-close. 0 waits forever |
+| `-NoShutdown` | off | Does everything except the shutdown |
+| `-Only` | all | Only touch these process names. For testing |
 
 Shortcuts missing? `.\install-shortcuts.ps1` puts them back.
 
