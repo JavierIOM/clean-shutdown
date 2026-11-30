@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.4 (2026-11-30)
+
+### Changed
+- README and script help written for any Windows 10 or 11 PC, not one laptop: Fast Startup
+  and app restart described as settings that may be on, with where to find them.
+
 ## 1.1.3 (2026-11-30)
 
 ### Added

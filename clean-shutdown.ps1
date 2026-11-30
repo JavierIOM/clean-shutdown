@@ -3,9 +3,9 @@
     Closes every open app, then does a full shutdown or restart so Windows comes back from cold.
 
 .DESCRIPTION
-    A Start menu shutdown on this laptop is not a real shutdown. Fast Startup is on, so Windows
-    hibernates the kernel to disk and loads it back at power-on, and apps that registered for
-    restart reopen at sign-in. This script gets round both.
+    A Start menu shutdown is often not a real shutdown. With Fast Startup on (the default on most
+    PCs), Windows hibernates the kernel to disk and loads it back at power-on, and apps that
+    registered for restart can reopen at sign-in. This script gets round both.
 
     A small panel in the bottom right corner lists every app it will close and counts down
     (-Countdown). Then every app window is asked to close, the same as clicking its X, so apps
@@ -65,7 +65,7 @@ param(
     [string[]]$Only
 )
 
-$Version = '1.1.3'
+$Version = '1.1.4'
 $ErrorActionPreference = 'Stop'
 $action = if ($Restart) { 'restart' } else { 'shutdown' }
 $Only = @($Only | ForEach-Object { $_ -split ',' } | ForEach-Object { "$_".Trim() } | Where-Object { $_ })

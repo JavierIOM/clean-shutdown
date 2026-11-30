@@ -1,16 +1,23 @@
 # clean-shutdown
 
-Closes every open app, then does a proper full shutdown (or restart) of ROG, so the next boot
-starts from cold with nothing put back.
+Closes every open app, then does a proper full shutdown (or restart) of a Windows 10 or 11
+PC, so the next boot starts from cold with nothing put back.
 
 ![The panel waiting on a Notepad save prompt, with Wait for me and Shut down anyway](screenshots/02-save-prompt.png)
 
 ## Why a normal shutdown isn't clean
 
-- **Fast Startup is on** (`HiberbootEnabled = 1`). A Start menu shutdown logs you off, then
-  hibernates the kernel and drivers to `hiberfil.sys` and loads them back at power-on. That is
-  the "it never really turned off" feeling. A restart doesn't do this, a shutdown does.
-- **Apps that register for restart reopen at sign-in** when you shut down from the Start menu.
+- **Fast Startup**, on by default on most PCs (`HiberbootEnabled = 1` under
+  `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Power`). With it on, a Start menu
+  shutdown logs you off, then hibernates the kernel and drivers to `hiberfil.sys` and loads them
+  back at power-on. That is the "it never really turned off" feeling. A restart doesn't do this,
+  a shutdown does.
+- **Apps that register for restart reopen at sign-in** after a Start menu shutdown, if Windows
+  is set to restart them (Windows 11: Settings, Accounts, Sign-in options, "Automatically save
+  my restartable apps").
+
+If both of those are off on your PC, a normal shutdown is already clean, and this script mostly
+saves you closing everything by hand.
 
 `shutdown.exe /s` without `/hybrid` skips Fast Startup, and without `/g` or `/sg` it doesn't
 relaunch registered apps. RAM loses power at a full shutdown, so there's no memory left to purge
@@ -116,7 +123,7 @@ Shortcuts missing or the folder moved? Run `install-shortcuts.ps1` again (see In
   Startup tab.
 - **Browser session restore.** Edge and Chrome "continue where you left off" is a browser
   setting. Each window gets closed one at a time, so at most the last one comes back.
-- **Fast Startup itself.** It stays on for the normal Start menu shutdown. To turn it off for
+- **Fast Startup itself.** If it's on, it stays on for the normal Start menu shutdown. To turn it off for
   good: Control Panel, Power Options, "Choose what the power buttons do", untick "Turn on fast
   startup". Hibernate keeps working. (`powercfg /h off` also kills it, but takes hibernate too.)
 
