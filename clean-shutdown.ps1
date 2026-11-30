@@ -65,7 +65,7 @@ param(
     [string[]]$Only
 )
 
-$Version = '1.1.1'
+$Version = '1.1.2'
 $ErrorActionPreference = 'Stop'
 $action = if ($Restart) { 'restart' } else { 'shutdown' }
 $Only = @($Only | ForEach-Object { $_ -split ',' } | ForEach-Object { "$_".Trim() } | Where-Object { $_ })

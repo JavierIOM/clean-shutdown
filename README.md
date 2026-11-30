@@ -90,3 +90,7 @@ Shortcuts missing? `.\install-shortcuts.ps1` puts them back.
 - **Fast Startup itself.** It stays on for the normal Start menu shutdown. To turn it off for
   good: Control Panel, Power Options, "Choose what the power buttons do", untick "Turn on fast
   startup". Hibernate keeps working. (`powercfg /h off` also kills it, but takes hibernate too.)
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

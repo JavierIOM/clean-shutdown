@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (2026-11-30)
+
+### Added
+- MIT licence.
+
 ## 1.1.1 (2026-11-30)
 
 ### Added
