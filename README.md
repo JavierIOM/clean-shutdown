@@ -3,6 +3,8 @@
 Closes every open app, then does a proper full shutdown (or restart) of ROG, so the next boot
 starts from cold with nothing put back.
 
+![The panel waiting on a Notepad save prompt, with Wait for me and Shut down anyway](screenshots/02-save-prompt.png)
+
 ## Why a normal shutdown isn't clean
 
 - **Fast Startup is on** (`HiberbootEnabled = 1`). A Start menu shutdown logs you off, then
@@ -41,6 +43,19 @@ rather than hold it up.
 
 Every run writes `%LOCALAPPDATA%\clean-shutdown\last-run.log`: what it found, what it closed,
 what was still open, and how it ended.
+
+### What it looks like
+
+These are from a real run in test mode (`-Only notepad -NoShutdown`), on three Notepad windows,
+one of them unsaved.
+
+| 1. Countdown | 2. Save prompt | 3. Test run finished |
+| --- | --- | --- |
+| ![15 second countdown listing three Notepad windows](screenshots/01-countdown.png) | ![Force-close countdown with the unsaved Notepad still open](screenshots/02-save-prompt.png) | ![Test run finished, nothing shut down](screenshots/03-test-run-done.png) |
+
+The two saved files closed straight away. The unsaved one asked to save, so it stayed on the
+list and the force-close countdown started. Once it was dealt with, the list emptied and a real
+run would have shut down there.
 
 ## Use
 

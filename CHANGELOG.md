@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.1 (2026-11-30)
+
+### Added
+- Screenshots in the README, taken from a real `-Only notepad -NoShutdown` run.
+
+### Changed
+- The panel and error box show the log as `%LOCALAPPDATA%\clean-shutdown\last-run.log`
+  instead of the expanded path: shorter, pastes straight into Explorer, and keeps the Windows
+  username out of screenshots. The test-run message puts it on its own line.
+
 ## 1.1.0 (2026-11-03)
 
 First real run failed: four double-clicks in 70 seconds, no shutdown, Explorer crashed once.

@@ -65,11 +65,13 @@ param(
     [string[]]$Only
 )
 
-$Version = '1.1.0'
+$Version = '1.1.1'
 $ErrorActionPreference = 'Stop'
 $action = if ($Restart) { 'restart' } else { 'shutdown' }
 $Only = @($Only | ForEach-Object { $_ -split ',' } | ForEach-Object { "$_".Trim() } | Where-Object { $_ })
 $logFile = Join-Path $env:LOCALAPPDATA 'clean-shutdown\last-run.log'
+# What the panel shows: shorter, pastes straight into Explorer, and keeps the username off screen
+$logShown = '%LOCALAPPDATA%\clean-shutdown\last-run.log'
 
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 
@@ -185,7 +187,7 @@ function Write-Log([string]$Message) {
 function Show-Error($Problem) {
     Write-Log "ERROR: $Problem"
     if ($DryRun) { Write-Host "clean-shutdown stopped: $Problem" -ForegroundColor Red; return }
-    [void][System.Windows.Forms.MessageBox]::Show("clean-shutdown stopped:`n`n$Problem`n`nLog: $logFile", 'Clean Shutdown', 'OK', 'Error')
+    [void][System.Windows.Forms.MessageBox]::Show("clean-shutdown stopped:`n`n$Problem`n`nLog: $logShown", 'Clean Shutdown', 'OK', 'Error')
 }
 
 trap { Show-Error $_; exit 1 }
@@ -544,7 +546,7 @@ function Finish([string]$Why) {
 
     if ($NoShutdown) {
         Set-Text $headline "Test run: would $($verb.ToLower()) now"
-        Set-Text $detail "-NoShutdown is set, so nothing was shut down. This closes in 10 s. Log: $logFile"
+        Set-Text $detail "-NoShutdown is set, so nothing was shut down. This closes in 10 s.`nLog: $logShown"
         $script:closeAt = (Get-Date).AddSeconds(10)
         Write-Log 'NoShutdown: shutdown.exe skipped'
         return
