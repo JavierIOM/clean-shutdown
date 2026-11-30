@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3 (2026-11-30)
+
+### Added
+- Install section in the README: unblocking a ZIP download, what `install-shortcuts.ps1`
+  makes and how it runs, re-running after a move, uninstalling, and a safe first test.
+
 ## 1.1.2 (2026-11-30)
 
 ### Added

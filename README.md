@@ -57,6 +57,35 @@ The two saved files closed straight away. The unsaved one asked to save, so it s
 list and the force-close countdown started. Once it was dealt with, the list emptied and a real
 run would have shut down there.
 
+## Install
+
+Windows 10 or 11. It runs on the Windows PowerShell 5.1 that ships with Windows, nothing else to
+install.
+
+1. Clone or download the repo somewhere it will stay. The shortcuts point at this folder, so if
+   you move it later, run step 3 again.
+2. If you downloaded a ZIP, unblock the scripts first, or PowerShell refuses to run them:
+
+   ```powershell
+   Get-ChildItem *.ps1 | Unblock-File
+   ```
+
+3. Make the desktop shortcuts:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install-shortcuts.ps1
+   ```
+
+`install-shortcuts.ps1` puts **Clean Shutdown** and **Clean Restart** on your desktop. Each one
+runs `clean-shutdown.ps1` (with `-Restart` for the second) through `powershell.exe` with
+`-ExecutionPolicy Bypass` and a hidden console, so you don't have to change your execution policy
+and only the panel shows. It is safe to re-run: it overwrites the two shortcuts and touches
+nothing else. To uninstall, delete the two shortcuts and the folder, plus
+`%LOCALAPPDATA%\clean-shutdown` if you want the log gone too.
+
+Try it safely before trusting it with a real shutdown: open a Notepad or two and run
+`.\clean-shutdown.ps1 -Only notepad -NoShutdown`.
+
 ## Use
 
 Double-click **Clean Shutdown** or **Clean Restart** on the desktop. Or:
@@ -78,7 +107,7 @@ Double-click **Clean Shutdown** or **Clean Restart** on the desktop. Or:
 | `-NoShutdown` | off | Does everything except the shutdown |
 | `-Only` | all | Only touch these process names. For testing |
 
-Shortcuts missing? `.\install-shortcuts.ps1` puts them back.
+Shortcuts missing or the folder moved? Run `install-shortcuts.ps1` again (see Install).
 
 ## What it doesn't touch
 
